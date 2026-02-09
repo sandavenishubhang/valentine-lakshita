@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>For My Forever, Lakshita ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Great+Vibes&family=Montserrat:wght@300;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #080001;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .bg-ghost-text {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 0;
+            font-family: 'Great Vibes', cursive;
+            font-size: 15vw;
+            color: rgba(255, 177, 193, 0.15);
+            text-shadow: 0 0 20px rgba(255, 8, 68, 0.2);
+            pointer-events: none;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        #memoryWall {
+            position: fixed;
+            inset: -50px;
+            z-index: 1;
+            overflow: hidden;
+            transition: filter 1.5s ease;
+        }
+
+        .polaroid {
+            position: absolute;
+            width: 160px;
+            background: white;
+            padding: 8px 8px 28px 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .polaroid:hover {
+            transform: scale(2.0) rotate(0deg) !important;
+            z-index: 9999 !important;
+            box-shadow: 0 0 50px #ff0844;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, rgba(8,0,1,0.1) 0%, rgba(8,0,1,0.9) 100%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .content * { pointer-events: auto; }
+
+        h1.name-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(4.5rem, 14vw, 10rem);
+            color: #ffb1c1;
+            text-shadow: 0 0 30px #ff0844, 0 0 10px #fff;
+            margin: 0;
+        }
+
+        .proposal-text {
+            font-family: 'Caveat', cursive;
+            font-size: 2.8rem;
+            margin-top: 10px;
+            color: #ffffff;
+            text-shadow: 0 2px 15px rgba(0,0,0,1);
+        }
+
+        .btn-wrap {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(45deg, #ff0844, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 25px 90px;
+            font-size: 2.8rem;
+            font-family: 'Caveat', cursive;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 0 60px rgba(255, 8, 68, 0.8);
+            transition: 0.3s;
+        }
+
+        .no-btn {
+            background: #ff0844;
+            color: white;
+            border: 2px solid #fff;
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        #successScreen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: finalReveal 1s ease-out;
+        }
+
+        .forever-yours {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(5rem, 16vw, 12rem);
+            color: white;
+            text-shadow: 0 0 40px #ff0844, 0 0 80px #ff0844;
+            margin-bottom: 20px;
+        }
+
+        .final-gif {
+            width: 380px;
+            max-width: 85vw;
+            border-radius: 25px;
+            box-shadow: 0 0 80px rgba(255, 8, 68, 0.7);
+            border: 4px solid #ffb1c1;
+        }
+
+        .upload-panel {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            z-index: 1001;
+            background: rgba(255, 8, 68, 0.3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            font-size: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: opacity 0.3s;
+        }
+
+        .upload-panel:hover { opacity: 1; background: #ff0844; }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        @keyframes finalReveal {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-ghost-text">Lakshita</div>
+
+    <div id="memoryWall"></div>
+    <div class="overlay"></div>
+
+    <div class="content">
+        <div id="askScreen">
+            <h1 class="name-title">Will you be my Valentine?</h1>
+            <p class="proposal-text"></p>
+            <div class="btn-wrap">
+                <button class="yes-btn" id="yesBtn">YES! 💘</button>
+                <button class="no-btn" id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="successScreen">
+            <h1 class="forever-yours">Forever Yours ❤️</h1>
+            <img src="./celebration.gif" class="final-gif" alt="Celebration GIF">
+        </div>
+    </div>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <label class="upload-panel" title="Secret Upload">
+        📸
+        <input type="file" id="imageInput" hidden multiple accept="image/*">
+    </label>
+
+    <script>
+        const memoryWall = document.getElementById('memoryWall');
+        const imageInput = document.getElementById('imageInput');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let zIndexTop = 100;
+
+        // Your photo filenames (in the "images" folder)
+        const GITHUB_PHOTOS = [
+            'photo1.jpg','photo2.jpg','photo3.jpg','photo4.jpg','photo5.jpg',
+            'photo6.jpg','photo7.jpg','photo8.jpg','photo9.jpg','photo10.jpg',
+            'photo11.jpg','photo12.jpg','photo13.jpg','photo14.jpg','photo15.jpg',
+            'photo16.jpg','photo17.jpg','photo18.jpg','photo19.jpg','photo20.jpg',
+            'photo21.jpg','photo22.jpg','photo23.jpg','photo24.jpg','photo25.jpg',
+            'photo26.jpg','photo27.jpg','photo28.jpg','photo29.jpg'
+        ];
+
+        // ✅ FIX: must end with a slash
+        const IMAGE_FOLDER = './images/';
+
+        // ✅ Safer addPhoto (no inline onerror)
+        function addPhoto(src) {
+            const div = document.createElement('div');
+            div.className = 'polaroid';
+
+            const x = Math.random() * 95;
+            const y = Math.random() * 95;
+            const r = Math.random() * 80 - 40;
+
+            div.style.left = x + '%';
+            div.style.top = y + '%';
+            div.style.transform = `rotate(${r}deg)`;
+            div.style.zIndex = Math.floor(Math.random() * 50);
+
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = 'memory';
+            img.onerror = () => {
+                // if file missing, remove the polaroid instead of showing broken image
+                div.remove();
+            };
+
+            div.appendChild(img);
+
+            div.onmousedown = () => { div.style.zIndex = ++zIndexTop; };
+            memoryWall.appendChild(div);
+        }
+
+        // ✅ FIX: Always load your photos (no blocking condition)
+        console.log('📸 Loading local photos from ./images/ ...');
+        GITHUB_PHOTOS.forEach(filename => addPhoto(IMAGE_FOLDER + filename));
+
+        // Secret upload feature (optional)
+        imageInput.onchange = (e) => {
+            const files = Array.from(e.target.files || []);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (ev) => addPhoto(ev.target.result);
+                reader.readAsDataURL(file);
+            });
+            imageInput.value = '';
+        };
+
+        let moveCount = 0;
+        const playfulMessages = [
+            "Wait... 🤔","Are you sure? 🥺","Really? 😢","Think again! 💭",
+            "Please? 🙏","Don't do this! 💔","I'll be sad 😭","Give me a chance! 🌹",
+            "You're breaking my heart 💔","Just say yes! 😊","Pretty please? ✨",
+            "One more chance? 🎯","I know you want to! 😏","Your heart says yes! 💖",
+            "Don't be shy! 😊","I'm waiting... ⏰","You can't resist! 😄",
+            "Say yes already! 💕","You know you want to! 😉","YES! ❤️"
+        ];
+
+        noBtn.onmouseover = () => {
+            if (moveCount >= playfulMessages.length - 1) return;
+
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            noBtn.innerText = playfulMessages[moveCount];
+
+            let s = 1 - (moveCount * 0.05);
+            if (s < 0.3) s = 0.3;
+
+            if (moveCount >= playfulMessages.length - 1) {
+                noBtn.innerText = "YES! ❤️";
+                noBtn.style.transform = "scale(1.8)";
+                noBtn.style.background = "linear-gradient(45deg, #ff0844, #ff4b2b)";
+                noBtn.style.fontSize = "1.8rem";
+                noBtn.onmouseover = null;
+                noBtn.onclick = celebrate;
+            } else {
+                noBtn.style.transform = `scale(${s})`;
+            }
+
+            yesBtn.style.transform = `scale(${1 + (moveCount * 0.08)})`;
+            moveCount++;
+        };
+
+        function celebrate() {
+            document.getElementById('askScreen').style.display = 'none';
+            document.getElementById('successScreen').style.display = 'flex';
+            document.querySelector('.upload-panel').style.display = 'none';
+            document.querySelector('.bg-ghost-text').style.display = 'none';
+            memoryWall.style.filter = "blur(18px) brightness(0.4)";
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const hearts = [];
+            const icons = ['❤️', '💖', '💝', '💗', '💕', '✨'];
+
+            class Heart {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height + 100;
+                    this.sz = Math.random() * 40 + 20;
+                    this.sp = Math.random() * 5 + 3;
+                    this.ic = icons[Math.floor(Math.random()*icons.length)];
+                    this.op = Math.random() * 0.8 + 0.2;
+                }
+                draw() {
+                    ctx.globalAlpha = this.op;
+                    ctx.font = `${this.sz}px serif`;
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = "#ff0844";
+                    ctx.fillText(this.ic, this.x, this.y);
+                }
+                update() {
+                    this.y -= this.sp;
+                    if(this.y < -100) this.reset();
+                }
+            }
+
+            for(let i=0; i<200; i++) hearts.push(new Heart());
+
+            function loop() {
+                ctx.clearRect(0,0,canvas.width, canvas.height);
+                hearts.forEach(h => { h.update(); h.draw(); });
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        yesBtn.onclick = celebrate;
+    </script>
+</body>
+</html>
